@@ -27,6 +27,7 @@ harmony-client/local.properties
 *.app
 signing/
 dist/
+release/
 
 # 第三方工具与临时目录
 tools/*.exe
