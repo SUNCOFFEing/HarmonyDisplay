@@ -39,6 +39,7 @@ struct Index {
   private surfaceId: string = '';
   private pollTimer: number = -1;
   private hudHideTimer: number = -1;
+  private keepAliveCounter: number = 0;
 
   @State isStreaming: boolean = false;
   @State isConnecting: boolean = false;
@@ -69,10 +70,27 @@ struct Index {
   @State discoveredHosts: DiscoveredEntry[] = [];
 
   aboutToAppear(): void {
+    this.ensureKeepScreenOn();
     nativeDisplay.startDiscovery(19851);
     this.pollTimer = setInterval(() => {
       this.refreshStatus();
     }, 500);
+  }
+
+  onPageShow(): void {
+    this.ensureKeepScreenOn();
+  }
+
+  private ensureKeepScreenOn(): void {
+    const win = AppStorage.get<window.Window>('mainWindow');
+    if (win) {
+      win.setWindowKeepScreenOn(true).catch(() => {});
+    } else {
+      window.getLastWindow(getContext(this)).then((lastWin) => {
+        AppStorage.setOrCreate<window.Window>('mainWindow', lastWin);
+        lastWin.setWindowKeepScreenOn(true).catch(() => {});
+      }).catch(() => {});
+    }
   }
 
   aboutToDisappear(): void {
@@ -170,7 +188,14 @@ struct Index {
           this.isStreaming = true;
           this.isConnecting = false;
           this.showHud = true;
+          this.ensureKeepScreenOn();
           this.scheduleHudAutoHide();
+        }
+        // 运行期间每 20 秒重申一次常亮，防止通知栏下拉或系统电源策略重置
+        this.keepAliveCounter++;
+        if (this.keepAliveCounter >= 40) {
+          this.keepAliveCounter = 0;
+          this.ensureKeepScreenOn();
         }
         this.errorTip = '';
         this.serverName = stats.serverName;
