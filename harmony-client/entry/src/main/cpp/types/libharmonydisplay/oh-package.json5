@@ -1,0 +1,6 @@
+{
+  "name": "libharmonydisplay.so",
+  "types": "./index.d.ts",
+  "version": "1.0.0",
+  "description": "HarmonyDisplay NDK Hardware Decoder & Protocol Client"
+}

@@ -1,0 +1,39 @@
+# .NET / Windows 构建产物
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+
+# 鸿蒙构建产物与依赖缓存
+harmony-client/.hvigor/
+harmony-client/.idea/
+harmony-client/oh_modules/
+harmony-client/entry/oh_modules/
+harmony-client/entry/.cxx/
+harmony-client/entry/build/
+harmony-client/build/
+harmony-client/local.properties
+
+# 签名证书、私钥与安装包产物（严禁提交）
+*.p12
+*.p7b
+*.cer
+*.csr
+*.pem
+*.jks
+*.hap
+*.app
+signing/
+dist/
+
+# 第三方工具与临时目录
+tools/*.exe
+tools/*.dll
+*.lnk
+.workbuddy/
+*.log
+*.h264
+.DS_Store
+Thumbs.db

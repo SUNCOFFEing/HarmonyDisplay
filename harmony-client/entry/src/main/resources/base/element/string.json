@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "鸿蒙有线副屏客户端"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "将鸿蒙平板作为 Windows 低延迟有线副屏"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "鸿蒙副屏"
+    }
+  ]
+}
